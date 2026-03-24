@@ -1,0 +1,24 @@
+{
+  "ids": [
+    {
+      "sfid": "Midmarket_Email_HubSpot_PEO Attack_2026_2",
+      "team": "midmarket",
+      "campaignType": "email",
+      "channel": "HubSpot",
+      "campaignName": "PEO Attack",
+      "year": "2026",
+      "tier": "2",
+      "createdAt": "2026-03-23T17:47:46.487Z"
+    },
+    {
+      "sfid": "midmarket_email_Hubspot_peo_attack_2026_2",
+      "team": "midmarket",
+      "campaignType": "email",
+      "channel": "Hubspot",
+      "campaignName": "PEO Attack",
+      "year": "2026",
+      "tier": "2",
+      "createdAt": "2026-03-23T18:03:29.167Z"
+    }
+  ]
+}

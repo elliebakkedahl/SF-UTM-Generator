@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SFID Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Salesforce Campaign ID Generator</h1>
+
+      <nav class="tabs">
+        <button id="campaignsTab" class="tab active">Campaigns</button>
+        <button id="utmTab" class="tab">UTM</button>
+        <button id="historyTab" class="tab">History</button>
+        <button id="settingsTab" class="tab">Settings</button>
+      </nav>
+
+      <div id="campaignsSection" class="tab-content active">
+        <form id="sfid-form" autocomplete="off">
+          <div class="field-row">
+            <label for="team">Team</label>
+            <select id="team" required></select>
+          </div>
+
+          <div class="field-row">
+            <label for="campaignType">Campaign Type</label>
+            <select id="campaignType" required></select>
+          </div>
+
+          <div class="field-row">
+            <label for="channel">Channel</label>
+            <select id="channel" required></select>
+          </div>
+
+          <div class="field-row">
+            <label for="campaignName">Campaign Name</label>
+            <input
+              id="campaignName"
+              type="text"
+              required
+              placeholder="Enter campaign name"
+            />
+          </div>
+
+          <div class="field-row">
+            <label for="year">Year</label>
+            <select id="year" required></select>
+          </div>
+
+          <div class="field-row">
+            <label for="tier">Tier</label>
+            <select id="tier" required></select>
+          </div>
+
+          <button id="generateBtn" type="submit">Generate SFID</button>
+        </form>
+
+        <section id="result" class="panel hidden">
+          <p><strong>Generated SFID:</strong></p>
+          <div id="sfidOutput" class="sfid-output"></div>
+          <button id="copyBtn">Copy to Clipboard</button>
+        </section>
+
+        <section id="alert" class="alert hidden"></section>
+      </div>
+
+      <div id="utmSection" class="tab-content">
+        <form id="utm-form" autocomplete="off">
+          <div class="field-row">
+            <label for="utmCampaign">Campaign/Event ID</label>
+            <input
+              id="utmCampaign"
+              type="text"
+              required
+              placeholder="Enter or select campaign ID"
+            />
+          </div>
+
+          <div class="field-row">
+            <label for="utmSource">UTM Source</label>
+            <input
+              id="utmSource"
+              type="text"
+              required
+              placeholder="e.g., linkedin, google"
+            />
+          </div>
+
+          <div class="field-row">
+            <label for="utmMedium">UTM Medium</label>
+            <input
+              id="utmMedium"
+              type="text"
+              required
+              placeholder="e.g., social, email"
+            />
+          </div>
+
+          <div class="field-row">
+            <label for="utmTerm">UTM Term (optional)</label>
+            <input id="utmTerm" type="text" placeholder="e.g., keyword" />
+          </div>
+
+          <div class="field-row">
+            <label for="utmContent">UTM Content (optional)</label>
+            <input id="utmContent" type="text" placeholder="e.g., ad variant" />
+          </div>
+
+          <div class="field-row">
+            <label for="baseUrl">Base URL</label>
+            <input
+              id="baseUrl"
+              type="url"
+              required
+              placeholder="https://example.com"
+            />
+          </div>
+
+          <button id="generateUtmBtn" type="submit">Generate UTM URL</button>
+        </form>
+
+        <section id="utmResult" class="panel hidden">
+          <p><strong>Generated UTM URL:</strong></p>
+          <div id="utmOutput" class="sfid-output"></div>
+          <button id="copyUtmBtn">Copy UTM URL</button>
+        </section>
+
+        <section id="utmAlert" class="alert hidden"></section>
+      </div>
+
+      <div id="historySection" class="tab-content">
+        <h2>Campaign History</h2>
+        <button id="exportBtn" class="secondary">Export to CSV</button>
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>SFID</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="settingsSection" class="tab-content">
+        <h3>Default UTM Settings</h3>
+        <form id="settings-form">
+          <div class="field-row">
+            <label for="defaultSource">Default UTM Source</label>
+            <input
+              id="defaultSource"
+              type="text"
+              placeholder="e.g., linkedin"
+            />
+          </div>
+
+          <div class="field-row">
+            <label for="defaultMedium">Default UTM Medium</label>
+            <input id="defaultMedium" type="text" placeholder="e.g., social" />
+          </div>
+
+          <button id="saveSettingsBtn" type="submit">Save Settings</button>
+        </form>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
