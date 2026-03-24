@@ -1,3 +1,11 @@
+// API Configuration
+// For local development: leave as localhost:3000
+// For production: update this to your Render/Railway backend URL (e.g., https://your-backend.onrender.com)
+const API_BASE_URL =
+  window.location.hostname === 'localhost'
+    ? 'http://localhost:3000'
+    : 'https://your-backend-url.onrender.com'; // Update this after deploying backend
+
 const config = {
   teams: [
     'field',
@@ -89,7 +97,7 @@ function hideResult() {
 }
 
 function refreshHistory() {
-  fetch('/api/history')
+  fetch(`${API_BASE_URL}/api/history`)
     .then((res) => res.json())
     .then((data) => {
       const tbody = document.querySelector('#historyTable tbody');
@@ -142,7 +150,7 @@ function initForm() {
     const sfid = buildSfid(payload);
 
     try {
-      const response = await fetch('/api/check-sfid', {
+      const response = await fetch(`${API_BASE_URL}/api/check-sfid`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...payload, sfid }),
@@ -184,7 +192,7 @@ function initForm() {
   });
 
   $('exportBtn').addEventListener('click', () => {
-    fetch('/api/history')
+    fetch(`${API_BASE_URL}/api/history`)
       .then((res) => res.json())
       .then((data) => {
         if (!data.ids || data.ids.length === 0) {
